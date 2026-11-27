@@ -1,53 +1,54 @@
 <div align="center">
 
-# Hi, I'm David (`phamduythai92mta`) 👋
+# David (`phamduythai92mta`)
 
-**AI & Software Engineer · Python · Computer Vision · Desktop & Web Applications**
+### AI Engineer · Applied Computer Vision & Production Inference Systems
 
-Building practical, high-performance AI applications that bridge computer vision models and polished end-user software.
+*Designing end-to-end AI systems — bridging model optimization, low-latency CPU/edge inference, and production software delivery.*
 
 [![GitHub](https://img.shields.io/badge/GitHub-phamduythai92mta-181717?style=flat&logo=github)](https://github.com/phamduythai92mta)
 [![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=flat&logo=python&logoColor=white)](https://www.python.org/)
 [![ONNX Runtime](https://img.shields.io/badge/Inference-ONNX%20Runtime-10B981?style=flat)](https://onnxruntime.ai/)
-[![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688?style=flat&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![YOLO](https://img.shields.io/badge/Vision-YOLO11%20%7C%20OpenCV-0EA5E9?style=flat)](https://docs.ultralytics.com/)
+[![FastAPI](https://img.shields.io/badge/Serving-FastAPI-009688?style=flat&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 
 </div>
 
 ---
 
-### About Me
+### AI Engineering Focus
 
-- **Focus:** Applied Computer Vision, Offline AI Inference, Python Backend Architecture, and Cross-Format Desktop Applications.
-- **Engineering Mindset:** I prioritize clean architecture, minimal runtime footprint, offline reliability, and intuitive UI/UX — turning raw ML models into ready-to-run software products.
-
----
-
-### Featured Project
-
-#### [PersonVision AI — Offline Video Person Detector](https://github.com/phamduythai92mta/PersonVisionAI)
-> A portable Windows desktop application powered by **YOLO11n ONNX**, **ONNX Runtime**, **FastAPI**, and **Edge WebView2** for automated human detection across video archives.
-
-- **Key Capabilities:**
-  - Scans local folders recursively across `.mp4`, `.avi`, `.mov`, `.mkv`, `.wmv`, `.webm`, and more on standard CPU hardware.
-  - Captures annotated full-frame snapshots + primary person close-up crops and records exact timestamps in portable **SQLite (`WAL`)** storage.
-  - Built-in theater video player with **click-to-seek detection timeline markers**, HTTP `206` byte-range streaming, and automatic FFmpeg H.264 transcode caching for legacy formats.
-  - Packaged into a zero-dependency **~147 MB Windows Portable distribution** (`PersonVisionAI_Portable.zip`) via PyInstaller ([Latest Release v1.0.0](https://github.com/phamduythai92mta/PersonVisionAI/releases/tag/v1.0.0)).
+- **Applied Computer Vision & Edge Inference:** Object detection pipelines, PyTorch-to-ONNX export with graph optimization, multi-threaded CPU execution, NMS post-processing, and temporal event clustering.
+- **Model Productization:** Turning neural networks into lean, standalone, offline-capable software products without forcing end users to install CUDA, PyTorch, or heavy runtime dependencies.
+- **Media & Video Analytics Pipelines:** Adaptive frame-stepping (`grab` vs. keyframe seek), byte-range HTTP streaming, and automated codec-aware transcoding for heterogeneous real-world video feeds.
 
 ---
 
-### Core Tech Stack
+### Featured AI Engineering Project
 
-| Domain | Technologies |
+#### [PersonVision AI — Offline Video Person Detection Engine](https://github.com/phamduythai92mta/PersonVisionAI)
+> Production-packaged Windows desktop application running **YOLO11n ONNX** on **ONNX Runtime** to index human appearances across large local video archives with instant timestamp playback.
+
+**Architecture & Optimization Highlights:**
+- **Lean Inference Footprint:** Exported `YOLO11n` (`640×640`, opset 17, simplified) to a **10.2 MB** `.onnx` model executed via `ONNXRuntime` (`ORT_ENABLE_ALL`, `CPUExecutionProvider`), avoiding ~2 GB PyTorch/Ultralytics runtime overhead and keeping the full standalone Windows distribution at **~147 MB** compressed ([Release v1.0.0](https://github.com/phamduythai92mta/PersonVisionAI/releases/tag/v1.0.0)).
+- **Detection Pipeline:** Letterbox preprocessing via `cv2.dnn.blobFromImage`, class-0 (`person`) filtering with cross-class suppression against false positives, OpenCV C++ `NMSBoxes`, and temporal event grouping to store peak-confidence annotated snapshots + close-up person crops.
+- **Serving & Playback Stack:** Local `FastAPI` + `Uvicorn` backend with SQLite (`WAL` mode) portable persistence, HTTP `206 Partial Content` range streaming, automatic `FFmpeg` H.264 transcode caching for legacy `.avi`/`.mkv`/HEVC streams, and an embedded Edge WebView2 UI.
+
+---
+
+### Technical Stack
+
+| Layer | Tools & Frameworks |
 | :--- | :--- |
-| **AI & Computer Vision** | YOLO11, ONNX Runtime, OpenCV, Pillow, NumPy |
-| **Backend & Data** | Python 3.11, FastAPI, Uvicorn, SQLite (`WAL`), FFmpeg |
-| **Desktop & Frontend** | PyWebView (Edge WebView2), HTML5, CSS3, Vanilla JavaScript |
-| **Packaging & Tooling** | PyInstaller, `uv`, Git, GitHub CLI |
+| **Models & Inference** | YOLO11, ONNX, ONNX Runtime (`CPUExecutionProvider`), PyTorch (Export & Prototyping) |
+| **Vision & Media Processing** | OpenCV, NumPy, Pillow, FFmpeg (`imageio-ffmpeg`) |
+| **API Serving & Persistence** | Python 3.11, FastAPI, Uvicorn, Pydantic, SQLite (`WAL`) |
+| **Client & Distribution** | PyWebView (Edge WebView2), HTML5/CSS3/JS, PyInstaller, `uv`, Git |
 
 ---
 
 ### Engineering Principles
 
-- **Lightweight Delivery:** Prefer ONNX Runtime over heavy training frameworks in production binaries when targeting CPU portability.
-- **Resilient Media Handling:** Combine byte-range streaming with transparent on-demand transcoding so users never hit codec walls.
-- **Portable by Design:** Keep state, snapshots, and caches self-contained so applications travel cleanly across machines.
+1. **Inference Efficiency First:** Optimize model representation (ONNX export/simplification) and frame-sampling strategy before scaling hardware.
+2. **Deterministic, Portable State:** Decouple data schemas and relative media artifacts from host paths so AI applications run reliably across air-gapped or migrated environments.
+3. **End-to-End Ownership:** Build the complete pipeline from tensor post-processing to API streaming and responsive user inspection tools.
